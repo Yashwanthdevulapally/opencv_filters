@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OpenCV Photo Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>OpenCV Photo Lab</h1>
+
+    <div class="uploader">
+      <input type="file" id="fileInput" accept="image/*" />
+      <button id="clearBtn" disabled>Clear</button>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h3>Original</h3>
+        <img id="originalImg" alt="Original preview" />
+      </div>
+      <div class="panel">
+        <h3>Processed</h3>
+        <img id="processedImg" alt="Processed preview" />
+      </div>
+    </div>
+
+    <div class="controls">
+      <label>Filter
+        <select id="filterSelect">
+          <optgroup label="Basics">
+            <option value="grayscale">Grayscale</option>
+            <option value="blur">Gaussian Blur</option>
+            <option value="median">Median Blur</option>
+            <option value="bilateral">Bilateral Smooth</option>
+            <option value="sharpen">Sharpen</option>
+            <option value="unsharp">Unsharp Mask</option>
+          </optgroup>
+          <optgroup label="Edges/Details">
+            <option value="canny">Canny Edges</option>
+            <option value="sobel">Sobel</option>
+            <option value="laplacian">Laplacian</option>
+            <option value="emboss">Emboss</option>
+          </optgroup>
+          <optgroup label="Tone/Color">
+            <option value="sepia">Sepia</option>
+            <option value="invert">Invert</option>
+            <option value="clahe">CLAHE (Contrast)</option>
+            <option value="hsv">HSV Adjust</option>
+            <option value="brightness_contrast">Brightness/Contrast</option>
+            <option value="vignette">Vignette</option>
+          </optgroup>
+          <optgroup label="Creative">
+            <option value="cartoon">Cartoon</option>
+            <option value="sketch">Pencil Sketch</option>
+            <option value="threshold">Threshold</option>
+            <option value="morphology">Morphology</option>
+            <option value="color_quantize">Color Quantization</option>
+          </optgroup>
+          <optgroup label="Presets">
+            <option value="preset_teal_orange">Teal-Orange</option>
+            <option value="preset_warm">Warm Pop</option>
+            <option value="preset_cool">Cool Pop</option>
+            <option value="preset_hdrish">HDR-ish</option>
+          </optgroup>
+        </select>
+      </label>
+
+      <div id="dynamicControls"></div>
+
+      <div class="buttons">
+        <button id="applyBtn" disabled>Apply Filter</button>
+        <a id="downloadBtn" class="download" download="processed.png">Download</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>Tip:</span> choose a filter, tweak sliders, then Apply. Download when you like the result.
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
